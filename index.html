@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuoiÉcouter — Trouve quoi écouter ce soir</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <h1>🎬 Quoi<span class="accent">Écouter</span></h1>
+      <p class="tagline">Tu sais pas quoi écouter ? Dis-nous comment tu te sens, on s'occupe du reste.</p>
+    </header>
+
+    <!-- Étape 1 : choix de l'humeur -->
+    <section class="etape" id="etape-humeur">
+      <h2>T'as envie de quoi, là, maintenant ?</h2>
+      <div class="grille-humeurs" id="grille-humeurs"></div>
+    </section>
+
+    <!-- Étape 2 : filtres -->
+    <section class="etape filtres" id="etape-filtres" hidden>
+      <div class="groupe-filtre">
+        <span class="etiquette">Format :</span>
+        <div class="boutons-filtre" id="filtre-type">
+          <button class="puce actif" data-type="tous">Peu importe</button>
+          <button class="puce" data-type="film">🎬 Un film</button>
+          <button class="puce" data-type="serie">📺 Une série</button>
+        </div>
+      </div>
+      <div class="groupe-filtre">
+        <span class="etiquette">Mes plateformes :</span>
+        <div class="boutons-filtre" id="filtre-plateformes"></div>
+      </div>
+    </section>
+
+    <!-- Étape 3 : suggestions -->
+    <section class="etape" id="etape-resultats" hidden>
+      <div class="entete-resultats">
+        <h2 id="titre-resultats"></h2>
+        <button class="btn-secondaire" id="btn-melanger">🎲 D'autres suggestions</button>
+      </div>
+      <div class="grille-cartes" id="grille-cartes"></div>
+      <p class="aucun-resultat" id="aucun-resultat" hidden>
+        Aucun titre ne correspond à tes filtres 😢 Essaie d'élargir tes plateformes ou de changer de format.
+      </p>
+    </section>
+
+    <footer>
+      <p>La disponibilité sur les plateformes est indicative et peut varier selon ta région.</p>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
